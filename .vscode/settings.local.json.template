@@ -1,0 +1,25 @@
+{
+  "editor.snippets": true,
+  "typescript": {
+    "preferences": {
+      "importModuleSpecifier": "relative"
+    }
+  },
+  "csharp": {
+    "format": {
+      "enable": true
+    },
+    "semanticHighlighting": {
+      "enabled": true
+    }
+  },
+  "python": {
+    "linting": {
+      "enabled": true,
+      "pylintEnabled": true
+    },
+    "formatting": {
+      "provider": "black"
+    }
+  }
+}

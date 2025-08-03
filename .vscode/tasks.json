@@ -1,0 +1,269 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Setup Workspace",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        ".\\scripts\\setup.ps1"
+      ],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Azure Login",
+      "type": "shell",
+      "command": "az",
+      "args": ["login"],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "AZD Initialize",
+      "type": "shell",
+      "command": "azd",
+      "args": ["init"],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Deploy Infrastructure",
+      "type": "shell",
+      "command": "azd",
+      "args": ["provision"],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      },
+      "dependsOn": "Azure Login"
+    },
+    {
+      "label": "Deploy Application",
+      "type": "shell",
+      "command": "azd",
+      "args": ["deploy"],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Full Deployment",
+      "type": "shell",
+      "command": "azd",
+      "args": ["up"],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Environment Down",
+      "type": "shell",
+      "command": "azd",
+      "args": ["down", "--force", "--purge"],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Install Dependencies - All Projects",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-Command",
+        "Get-ChildItem -Recurse -Name package.json | ForEach-Object { Write-Host \"Installing dependencies in $(Split-Path $_)\" -ForegroundColor Green; Push-Location (Split-Path $_); npm install; Pop-Location }"
+      ],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Lint All Projects",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-Command",
+        "Get-ChildItem -Recurse -Name package.json | ForEach-Object { Write-Host \"Linting $(Split-Path $_)\" -ForegroundColor Yellow; Push-Location (Split-Path $_); if (Test-Path 'package.json') { $pkg = Get-Content 'package.json' | ConvertFrom-Json; if ($pkg.scripts.lint) { npm run lint } else { Write-Host 'No lint script found' -ForegroundColor Orange } }; Pop-Location }"
+      ],
+      "group": "test",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Test All Projects",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-Command",
+        "Get-ChildItem -Recurse -Name package.json | ForEach-Object { Write-Host \"Testing $(Split-Path $_)\" -ForegroundColor Cyan; Push-Location (Split-Path $_); if (Test-Path 'package.json') { $pkg = Get-Content 'package.json' | ConvertFrom-Json; if ($pkg.scripts.test) { npm test } else { Write-Host 'No test script found' -ForegroundColor Orange } }; Pop-Location }"
+      ],
+      "group": "test",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Build All Projects",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-Command",
+        "Get-ChildItem -Recurse -Name package.json | ForEach-Object { Write-Host \"Building $(Split-Path $_)\" -ForegroundColor Magenta; Push-Location (Split-Path $_); if (Test-Path 'package.json') { $pkg = Get-Content 'package.json' | ConvertFrom-Json; if ($pkg.scripts.build) { npm run build } else { Write-Host 'No build script found' -ForegroundColor Orange } }; Pop-Location }"
+      ],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Clean All Projects",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-Command",
+        "Get-ChildItem -Recurse -Directory -Name node_modules, dist, build, .next, .nuxt | ForEach-Object { Write-Host \"Removing $_\" -ForegroundColor Red; Remove-Item $_ -Recurse -Force -ErrorAction SilentlyContinue }"
+      ],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "func: host start",
+      "type": "shell",
+      "command": "func start",
+      "group": "build",
+      "isBackground": true,
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": "$func-node-watch"
+    },
+    {
+      "label": "Docker Build",
+      "type": "shell",
+      "command": "docker",
+      "args": ["build", "-t", "coe-app", "."],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Docker Run",
+      "type": "shell",
+      "command": "docker",
+      "args": ["run", "-p", "3000:3000", "coe-app"],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      },
+      "dependsOn": "Docker Build"
+    },
+    {
+      "label": "Format All Code",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-Command",
+        "Get-ChildItem -Recurse -Include *.ts,*.js,*.json,*.md -Exclude node_modules | ForEach-Object { Write-Host \"Formatting $($_.FullName)\" -ForegroundColor Green }; npx prettier --write '**/*.{ts,js,json,md}' --ignore-path .gitignore"
+      ],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Security Audit",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-Command",
+        "Get-ChildItem -Recurse -Name package.json | ForEach-Object { Write-Host \"Security audit for $(Split-Path $_)\" -ForegroundColor Yellow; Push-Location (Split-Path $_); npm audit; Pop-Location }"
+      ],
+      "group": "test",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Create New Project from Template",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-Command",
+        "Write-Host 'Available templates:' -ForegroundColor Green; Get-ChildItem './templates' -Directory | ForEach-Object { Write-Host \"  - $($_.Name)\" -ForegroundColor Cyan }; $template = Read-Host 'Enter template name'; $projectName = Read-Host 'Enter project name'; Copy-Item \"./templates/$template\" \"./$projectName\" -Recurse; Write-Host \"Project '$projectName' created from template '$template'\" -ForegroundColor Green"
+      ],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared"
+      }
+    }
+  ]
+}

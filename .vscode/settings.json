@@ -1,0 +1,97 @@
+{
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "explicit",
+    "source.fixAll": "explicit"
+  },
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/.git": true,
+    "**/.DS_Store": true,
+    "**/Thumbs.db": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/.git": true
+  },
+  "typescript.preferences.importModuleSpecifier": "relative",
+  "javascript.preferences.importModuleSpecifier": "relative",
+  "eslint.workingDirectories": ["./"],
+  "prettier.requireConfig": true,
+  "git.autofetch": true,
+  "git.enableSmartCommit": true,
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+  "azure.resourceFilter": [],
+  "azureFunctions.showProjectWarning": false,
+  "bicep.trace.server": "Verbose",
+  
+  // CoE-specific configurations
+  "workbench.colorCustomizations": {
+    "titleBar.activeBackground": "#1e3a8a",
+    "titleBar.activeForeground": "#ffffff",
+    "statusBar.background": "#1e3a8a",
+    "statusBar.foreground": "#ffffff"
+  },
+  "workbench.startupEditor": "readme",
+  "explorer.confirmDragAndDrop": false,
+  "explorer.confirmDelete": true,
+  
+  // Code quality and standards
+  "editor.rulers": [80, 120],
+  "editor.wordWrap": "wordWrapColumn",
+  "editor.wordWrapColumn": 120,
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": false,
+  "editor.trimAutoWhitespace": true,
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  
+  // Language-specific settings
+  "typescript.preferences.includePackageJsonAutoImports": "on",
+  "typescript.suggest.autoImports": true,
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "json.schemaDownload.enable": true,
+  
+  // Azure and cloud development
+  "azure.tenant": "de96b383-5f31-4895-9b41-88f3b7435919",
+  "azd.defaults.location": "eastus",
+  "azd.defaults.subscription": "0098349c-01ee-4e71-aecf-a312e1ca1074",
+  
+  // Security and compliance
+  "security.workspace.trust.enabled": true,
+  "extensions.ignoreRecommendations": false,
+  
+  // Performance optimizations
+  "search.followSymlinks": false,
+  "typescript.disableAutomaticTypeAcquisition": false,
+  
+  // File associations for CoE templates
+  "files.associations": {
+    "*.bicep": "bicep",
+    "*.azd.yaml": "yaml",
+    "azure.yaml": "yaml",
+    "*.env.*": "properties",
+    "Dockerfile.*": "dockerfile"
+  },
+  
+  // Git integration
+  "git.enableCommitSigning": false,
+  "git.defaultCloneDirectory": "c:\\Projects",
+  "git.confirmSync": false,
+  "git.autofetchPeriod": 180,
+  
+  // Debugging and testing
+  "debug.allowBreakpointsEverywhere": true,
+  "testing.automaticallyOpenPeekView": "never",
+  
+  // Integrated terminal
+  "terminal.integrated.enableMultiLinePasteWarning": "never",
+  "terminal.integrated.copyOnSelection": true
+}

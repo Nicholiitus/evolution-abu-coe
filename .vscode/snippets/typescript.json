@@ -1,0 +1,122 @@
+{
+  "Azure HTTP Function": {
+    "prefix": "azure-function-http",
+    "body": [
+      "import { app, HttpRequest, HttpResponseInit, InvocationContext } from '@azure/functions';",
+      "",
+      "export async function ${1:functionName}(request: HttpRequest, context: InvocationContext): Promise<HttpResponseInit> {",
+      "    context.log(`Http function processed request for url \"${request.url}\"`);",
+      "",
+      "    const name = request.query.get('name') || await request.text() || 'world';",
+      "",
+      "    return { body: `Hello, ${name}!` };",
+      "}",
+      "",
+      "app.http('${1:functionName}', {",
+      "    methods: ['GET', 'POST'],",
+      "    authLevel: 'anonymous',",
+      "    handler: ${1:functionName}",
+      "});"
+    ],
+    "description": "Azure Functions HTTP trigger template"
+  },
+  "Azure Timer Function": {
+    "prefix": "azure-function-timer",
+    "body": [
+      "import { app, InvocationContext, Timer } from '@azure/functions';",
+      "",
+      "export async function ${1:functionName}(myTimer: Timer, context: InvocationContext): Promise<void> {",
+      "    context.log('Timer function processed request.');",
+      "",
+      "    if (myTimer.isPastDue) {",
+      "        context.log('Timer function is running late!');",
+      "    }",
+      "",
+      "    // Your timer logic here",
+      "    $0",
+      "}",
+      "",
+      "app.timer('${1:functionName}', {",
+      "    schedule: '${2:0 */5 * * * *}', // Every 5 minutes",
+      "    handler: ${1:functionName}",
+      "});"
+    ],
+    "description": "Azure Functions Timer trigger template"
+  },
+  "Azure Service Bus Function": {
+    "prefix": "azure-function-servicebus",
+    "body": [
+      "import { app, InvocationContext } from '@azure/functions';",
+      "",
+      "export async function ${1:functionName}(message: unknown, context: InvocationContext): Promise<void> {",
+      "    context.log('Service bus queue function processed message:', message);",
+      "",
+      "    // Your message processing logic here",
+      "    $0",
+      "}",
+      "",
+      "app.serviceBusQueue('${1:functionName}', {",
+      "    connection: '${2:ServiceBusConnection}',",
+      "    queueName: '${3:queuename}',",
+      "    handler: ${1:functionName}",
+      "});"
+    ],
+    "description": "Azure Functions Service Bus Queue trigger template"
+  },
+  "TypeScript Interface": {
+    "prefix": "ts-interface",
+    "body": [
+      "export interface ${1:InterfaceName} {",
+      "    ${2:property}: ${3:string};",
+      "    $0",
+      "}"
+    ],
+    "description": "TypeScript interface template"
+  },
+  "TypeScript Class": {
+    "prefix": "ts-class",
+    "body": [
+      "export class ${1:ClassName} {",
+      "    private ${2:property}: ${3:string};",
+      "",
+      "    constructor(${2:property}: ${3:string}) {",
+      "        this.${2:property} = ${2:property};",
+      "    }",
+      "",
+      "    public ${4:methodName}(): ${5:void} {",
+      "        $0",
+      "    }",
+      "}"
+    ],
+    "description": "TypeScript class template"
+  },
+  "Async Function": {
+    "prefix": "async-function",
+    "body": [
+      "async function ${1:functionName}(${2:params}): Promise<${3:void}> {",
+      "    try {",
+      "        $0",
+      "    } catch (error) {",
+      "        console.error('Error in ${1:functionName}:', error);",
+      "        throw error;",
+      "    }",
+      "}"
+    ],
+    "description": "Async function with error handling"
+  },
+  "Express Route Handler": {
+    "prefix": "express-route",
+    "body": [
+      "app.${1:get}('${2:/api/endpoint}', async (req: Request, res: Response): Promise<void> => {",
+      "    try {",
+      "        $0",
+      "        res.status(200).json({ success: true });",
+      "    } catch (error) {",
+      "        console.error('Error in ${2:/api/endpoint}:', error);",
+      "        res.status(500).json({ error: 'Internal server error' });",
+      "    }",
+      "});"
+    ],
+    "description": "Express.js route handler template"
+  }
+}

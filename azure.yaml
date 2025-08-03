@@ -1,0 +1,36 @@
+# Azure Developer CLI Configuration
+name: evolution-abu-coe-dev-240802
+metadata:
+  template: evolution-abu-coe@1.0.0
+# services:
+#   api:
+#     language: ts
+#     host: containerapp
+#     project: ./src/api
+#   web:
+#     language: ts
+#     host: staticwebapp
+#     project: ./src/web
+#     dist: dist
+hooks:
+  preprovision:
+    shell: pwsh
+    run: |
+      Write-Host "Preparing Azure resources..."
+      az extension add --name containerapp --upgrade
+  postprovision:
+    shell: pwsh
+    run: |
+      Write-Host "Setting up application configuration..."
+      # Add any post-provision setup here
+  prepackage:
+    shell: pwsh
+    run: |
+      Write-Host "Building applications..."
+      npm run build
+  postdeploy:
+    shell: pwsh
+    run: |
+      Write-Host "Deployment completed successfully!"
+      Write-Host "API Endpoint: $env:API_ENDPOINT"
+      Write-Host "Web App URL: $env:WEB_APP_URL"
